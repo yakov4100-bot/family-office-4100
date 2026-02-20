@@ -5,11 +5,46 @@ export const safeLoad = (key, fallback) => {
   } catch { return fallback; }
 };
 
+const ILS_CURRENCY_FORMATTER = new Intl.NumberFormat('he-IL', {
+  style: 'currency',
+  currency: 'ILS',
+  maximumFractionDigits: 0
+});
+
 export const formatCurrency = (num) => {
     if (num === undefined || num === null || isNaN(num)) {
-        return new Intl.NumberFormat('he-IL', { style: 'currency', currency: 'ILS', maximumFractionDigits: 0 }).format(0);
+        return ILS_CURRENCY_FORMATTER.format(0);
     }
-    return new Intl.NumberFormat('he-IL', { style: 'currency', currency: 'ILS', maximumFractionDigits: 0 }).format(num);
+    return ILS_CURRENCY_FORMATTER.format(num);
+};
+
+let idCounter = 0;
+export const createId = () => {
+    try {
+        if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+            return crypto.randomUUID();
+        }
+    } catch { /* ignore */ }
+    idCounter += 1;
+    return `id_${Date.now()}_${idCounter}`;
+};
+
+const hashString = (value) => {
+    let hash = 2166136261;
+    const str = String(value);
+    for (let i = 0; i < str.length; i += 1) {
+        hash ^= str.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+    }
+    return (hash >>> 0).toString(16).padStart(8, '0');
+};
+
+export const createDeterministicImportId = (...parts) => {
+    const payload = parts
+        .filter((part) => part !== undefined && part !== null)
+        .map((part) => String(part).trim().toLowerCase())
+        .join('|');
+    return `imp_${hashString(payload)}`;
 };
 
 export const formatDateTime = (d) => { 
@@ -18,7 +53,7 @@ export const formatDateTime = (d) => {
         const date = new Date(d); 
         if (isNaN(date.getTime())) return '';
         return `${String(date.getDate()).padStart(2,'0')}/${String(date.getMonth()+1).padStart(2,'0')} ${String(date.getHours()).padStart(2,'0')}:${String(date.getMinutes()).padStart(2,'0')}`; 
-    } catch(e) { return ''; } 
+    } catch { return ''; } 
 };
 
 export const parseMoney = (val) => {
@@ -30,7 +65,7 @@ export const parseMoney = (val) => {
         str = str.replace(/[^0-9.]/g, ''); 
         let num = parseFloat(str);
         return isNaN(num) ? 0 : (isNegative ? -num : num);
-    } catch (e) { return 0; }
+    } catch { return 0; }
 };
 
 export const parseDate = (val) => {
@@ -45,7 +80,7 @@ export const parseDate = (val) => {
             if (val >= 1 && val <= 31) return { day: val, fullDate: new Date() }; 
         }
         const str = String(val).trim();
-        const parts = str.split(/[\/\-\.]/);
+        const parts = str.split(/[/.-]/);
         if (parts.length >= 2) {
             let d = parseInt(parts[0]), m = parseInt(parts[1]) - 1, y = parseInt(parts[2]);
             if (y < 100) y += 2000;
@@ -56,5 +91,5 @@ export const parseDate = (val) => {
         const regDate = new Date(str);
         if (!isNaN(regDate.getTime())) return { day: regDate.getDate(), fullDate: regDate };
         return defaultDate;
-    } catch (e) { return defaultDate; }
+    } catch { return defaultDate; }
 };

@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useMemo, useRef, useCallback } from 'react';
-import { safeLoad } from './utils';
+import { safeLoad, createId } from './utils';
 
 // התיקון כאן: הוספנו את המילה export בהתחלה
 export const DEFAULT_TEXTS = {
@@ -387,7 +387,7 @@ const _runAutoForToday = (loans, expenses) => {
           });
 
           const paymentRecordX = {
-            id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+            id: createId(),
             date: payIso2,
             amount: Number(actualAmount) || 0,
             note: 'ביצוע (תשלום בפועל)',
@@ -432,6 +432,8 @@ const _runAutoForToday = (loans, expenses) => {
 
       if (matchedExp) {
         const actualAmt = Math.abs(Number(matchedExp.amount) || 0);
+        const payDate = matchedExp?.transactionDate ? new Date(matchedExp.transactionDate) : new Date(now.getFullYear(), now.getMonth(), payDay);
+        const payIso = _isoDate(payDate);
 
         const r = (Number(loan.interestRate) || 0) / 100 / 12;
         const interest = Math.max(0, balance * r);
@@ -444,7 +446,7 @@ const _runAutoForToday = (loans, expenses) => {
         const noteParts = ['ביצוע בפועל'];
         if (extraPrepay > 0) noteParts.push(`+ פירעון מוקדם (${extraPrepay})`);
         const paymentRecord = {
-          id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+          id: createId(),
           date: payIso,
           amount: actualAmt + Math.max(0, extraPrepay),
           note: noteParts.join(' '),
@@ -495,7 +497,7 @@ const _runAutoForToday = (loans, expenses) => {
       const payIso = _isoDate(payDate);
 
       const paymentRecord = {
-        id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+        id: createId(),
         date: payIso,
         amount: Number(inst.payment) || 0,
         note: inst.extraPrepay > 0 ? `אוטומטי + פירעון מוקדם (${inst.extraPrepay})` : 'אוטומטי',
@@ -545,7 +547,7 @@ const _runAutoForToday = (loans, expenses) => {
       const payDay = loan.dayOfMonth || 10;
       const payDate = new Date(now.getFullYear(), now.getMonth(), payDay);
       const exp = {
-        id: Date.now() + Math.floor(Math.random() * 1000),
+        id: createId(),
         target: `הלוואה: ${loan.name}`,
         category: 'הלוואות',
         amount,
@@ -690,7 +692,7 @@ const _runAutoForToday = (loans, expenses) => {
   const dismissAlert = useCallback((alertText) => { dispatch({ type: 'DISMISS_ALERT', alertText }); }, []);
   const updateText = useCallback((key, value) => { dispatch({ type: 'UPDATE_TEXT', key, value }); }, []);
   const resetTexts = useCallback(() => { dispatch({ type: 'RESET_TEXTS' }); }, []);
-  const addTransaction = useCallback((type, data) => { dispatch({ type: 'ADD_ITEM', itemType: type, payload: { ...data, id: Date.now(), lastUpdated: new Date().toISOString() } }); }, []);
+  const addTransaction = useCallback((type, data) => { dispatch({ type: 'ADD_ITEM', itemType: type, payload: { ...data, id: createId(), lastUpdated: new Date().toISOString() } }); }, []);
   const updateItem = useCallback((type, item) => { dispatch({ type: 'UPDATE_ITEM', itemType: type, payload: item }); }, []);
   const deleteItem = useCallback((id, col) => { dispatch({ type: 'DELETE_ITEM', collection: col, id }); }, []);
   const resetAll = useCallback(() => { dispatch({ type: 'RESET_ALL' }); }, []);

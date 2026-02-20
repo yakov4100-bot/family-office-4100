@@ -1,0 +1,107 @@
+/* ============================================================================
+   נעילת מדרג טיפוגרפי ואחידות קריאות
+   ========================================================================== */
+
+.app-container {
+  --type-title-xl: clamp(24px, 2.2vw, 32px);
+  --type-title-lg: clamp(20px, 1.8vw, 26px);
+  --type-title-md: clamp(16px, 1.2vw, 19px);
+  --type-title-sm: 14px;
+  --type-body: 14px;
+  --type-caption: 12px;
+  --type-line: 1.45;
+}
+
+.page-title,
+.dash-hero-greeting {
+  font-size: var(--type-title-xl) !important;
+  line-height: 1.2;
+}
+
+.card-title,
+.settings-card-title,
+.dashboard-alerts-title,
+.finance-header-title,
+.loan-panel-title,
+.modal-title {
+  font-size: var(--type-title-md);
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.card-subtitle,
+.settings-card-desc,
+.settings-note,
+.hero-kpi-sub,
+.dashboard-alerts-count,
+.loan-months-sub,
+.transaction-date {
+  font-size: var(--type-caption);
+  line-height: var(--type-line);
+}
+
+.hero-kpi-label,
+.ai-kpi-title,
+.comparebars-label,
+.topdays-sub,
+.loan-payments-kpi .kpi-label {
+  font-size: var(--type-caption);
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.hero-kpi-value,
+.dashboard-mini-kpi-value,
+.ai-kpi-value,
+.loan-payments-kpi .kpi-value {
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.premium-table th {
+  font-size: var(--type-caption);
+  font-weight: 800;
+}
+
+.premium-table td,
+.loan-payments-table td {
+  font-size: var(--type-body);
+  line-height: var(--type-line);
+}
+
+.btn,
+.btn-ghost,
+.btn-outline,
+.btn-danger,
+.btn-secondary,
+.btn-primary,
+.btn-success,
+.btn-warning,
+.btn-info,
+.dashboard-alert-item-btn,
+.modal-confirm-btn,
+.modal-reset-btn,
+.files-delete-btn {
+  font-size: var(--type-title-sm);
+}
+
+@media (max-width: 900px) {
+  .page-title,
+  .dash-hero-greeting {
+    font-size: clamp(22px, 7vw, 28px) !important;
+  }
+
+  .card-title,
+  .settings-card-title,
+  .dashboard-alerts-title,
+  .finance-header-title,
+  .loan-panel-title,
+  .modal-title {
+    font-size: 15px;
+  }
+
+  .premium-table td,
+  .loan-payments-table td {
+    font-size: 13px;
+  }
+}

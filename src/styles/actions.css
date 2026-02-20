@@ -1,0 +1,131 @@
+/* ============================================================================
+   שפת כפתורים מעודנת - סבב עומק
+   ========================================================================== */
+
+.app-container {
+  --act-edit-bg: #edf3ff;
+  --act-edit-border: #c8d8ff;
+  --act-edit-text: #1e40af;
+  --act-save-bg: #ecf9f0;
+  --act-save-border: #bfe8ca;
+  --act-save-text: #166534;
+  --act-del-bg: #fff1f2;
+  --act-del-border: #fecdd3;
+  --act-del-text: #9f1239;
+  --act-cancel-bg: #f8fafc;
+  --act-cancel-border: #d1d9e6;
+  --act-cancel-text: #334155;
+}
+
+.btn {
+  font-weight: 700;
+}
+
+.btn-primary,
+.btn-info {
+  background: var(--act-edit-bg) !important;
+  border-color: var(--act-edit-border) !important;
+  color: var(--act-edit-text) !important;
+}
+
+.btn-success {
+  background: var(--act-save-bg) !important;
+  border-color: var(--act-save-border) !important;
+  color: var(--act-save-text) !important;
+}
+
+.btn-danger {
+  background: var(--act-del-bg) !important;
+  border-color: var(--act-del-border) !important;
+  color: var(--act-del-text) !important;
+}
+
+.btn-ghost,
+.btn-secondary,
+.btn-outline {
+  background: var(--act-cancel-bg) !important;
+  border-color: var(--act-cancel-border) !important;
+  color: var(--act-cancel-text) !important;
+}
+
+.btn:hover,
+.btn-icon:hover {
+  filter: brightness(0.985);
+}
+
+.btn-icon {
+  border-width: 1px;
+  border-style: solid;
+}
+
+.btn-icon.btn-danger,
+.finance-row-actions .btn-icon.btn-danger,
+.standing-actions .btn-icon.btn-danger,
+.loan-actions .btn-icon.loan-del,
+.loan-actions .btn-icon.btn-danger {
+  background: var(--act-del-bg) !important;
+  border-color: var(--act-del-border) !important;
+  color: var(--act-del-text) !important;
+}
+
+.btn-icon.btn-success,
+.edit-row-actions .btn-icon.btn-success,
+.edit-row-actions-inline .btn-icon.btn-success {
+  background: var(--act-save-bg) !important;
+  border-color: var(--act-save-border) !important;
+  color: var(--act-save-text) !important;
+}
+
+.btn-icon.btn-ghost,
+.edit-row-actions .btn-icon.btn-ghost,
+.edit-row-actions-inline .btn-icon.btn-ghost {
+  background: var(--act-cancel-bg) !important;
+  border-color: var(--act-cancel-border) !important;
+  color: var(--act-cancel-text) !important;
+}
+
+.btn-icon.btn-info,
+.finance-row-actions .btn-icon.txn-edit,
+.standing-actions .btn-icon.txn-edit,
+.loan-actions .btn-icon.loan-edit {
+  background: var(--act-edit-bg) !important;
+  border-color: var(--act-edit-border) !important;
+  color: var(--act-edit-text) !important;
+}
+
+.edit-row-actions,
+.edit-row-actions-inline,
+.finance-row-actions,
+.standing-actions,
+.loan-actions {
+  gap: 8px;
+}
+
+.modal-confirm-btn {
+  font-weight: 700;
+}
+
+.modal-confirm-btn.btn-danger,
+.modal-reset-btn.btn-danger {
+  background: #be123c !important;
+  border-color: #9f1239 !important;
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+
+.modal-confirm-btn.btn-danger:hover,
+.modal-reset-btn.btn-danger:hover {
+  filter: brightness(1.03);
+}
+
+.dashboard-alert-item-btn {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.dash-hero-card {
+  background:
+    radial-gradient(800px 220px at 8% 8%, rgba(147, 197, 253, 0.18), transparent 60%),
+    linear-gradient(135deg, #1e293b 0%, #334155 100%) !important;
+}

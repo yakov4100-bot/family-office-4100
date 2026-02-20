@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { X, Save, Activity } from 'lucide-react'; 
-import { theme } from './theme';
 import { formatCurrency } from './utils';
 
 export const FontStyles = () => null;
@@ -23,10 +22,10 @@ export const Card = ({ title, subtitle, icon: Icon, action, children, className 
   </div>
 );
 
-export const Button = ({ children, variant = 'primary', icon: Icon, onClick, className = '', style }) => {
+export const Button = ({ children, variant = 'primary', icon: Icon, onClick, className = '', style, ariaLabel, type = 'button' }) => {
   const btnClass = `btn btn-${variant} ${className}`;
   return (
-    <button className={btnClass} onClick={onClick} style={style}>
+    <button type={type} className={btnClass} onClick={onClick} style={style} aria-label={ariaLabel}>
       {Icon && <Icon size={16} />}
       {children}
     </button>
@@ -140,8 +139,8 @@ export const EditableRow = ({ item, type, onSave, onCancel }) => {
         />
       </div>
       <div style={{ display: 'flex', gap: 5 }}>
-        <Button variant="success" className="btn-icon" onClick={() => onSave(editData)} icon={Save} />
-        <Button variant="ghost" className="btn-icon" onClick={onCancel} icon={X} />
+        <Button variant="success" className="btn-icon" onClick={() => onSave(editData)} icon={Save} ariaLabel="שמירת שינויים" />
+        <Button variant="ghost" className="btn-icon" onClick={onCancel} icon={X} ariaLabel="ביטול עריכה" />
       </div>
     </div>
   );
